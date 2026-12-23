@@ -49,10 +49,11 @@ Pour l'exécution planifiée : ajoutez `LLM_API_KEY` et `DISCORD_WEBHOOK_URL` da
 | Variable | Par défaut | Rôle |
 |---|---|---|
 | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | Adresse de l'API compatible OpenAI |
-| `LLM_MODEL` | `llama-3.3-70b-versatile` | Modèle utilisé |
+| `LLM_MODEL` | `openai/gpt-oss-120b` | Modèle utilisé |
 | `MAX_NEWS_ITEMS` | `20` | Nombre d'actualités envoyées au modèle |
 | `REQUEST_TIMEOUT_SECONDS` | `20` | Délai pour les flux RSS et Discord |
 | `LLM_TIMEOUT_SECONDS` | `600` | Délai pour le modèle (utile en local) |
+| `LLM_MAX_TOKENS` | `4096` | Longueur maximale de la réponse, réflexion du modèle comprise |
 
 ## Adapter à votre besoin
 

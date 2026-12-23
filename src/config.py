@@ -13,6 +13,7 @@ class AppConfig:
     max_news_items: int
     request_timeout_seconds: int
     llm_timeout_seconds: int
+    llm_max_tokens: int
 
     # Multiple runs a day: UTC schedule handled in GitHub Actions.
     cron_expression: str
@@ -77,10 +78,11 @@ def load_config() -> AppConfig:
     return AppConfig(
         llm_base_url=_env("LLM_BASE_URL", default="https://api.groq.com/openai/v1"),
         llm_api_key=_env("LLM_API_KEY"),
-        llm_model=_env("LLM_MODEL", default="llama-3.3-70b-versatile"),
+        llm_model=_env("LLM_MODEL", default="openai/gpt-oss-120b"),
         discord_webhook_url=os.getenv("DISCORD_WEBHOOK_URL", ""),
         max_news_items=int(_env("MAX_NEWS_ITEMS", default="20")),
         request_timeout_seconds=int(_env("REQUEST_TIMEOUT_SECONDS", default="20")),
         llm_timeout_seconds=int(_env("LLM_TIMEOUT_SECONDS", default="600")),
+        llm_max_tokens=int(_env("LLM_MAX_TOKENS", default="4096")),
         cron_expression=_env("DIGEST_CRON", default="0 7,12,18 * * *"),
     )

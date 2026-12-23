@@ -21,6 +21,7 @@ def run_daily_digest() -> None:
             base_url=config.llm_base_url,
             api_key=config.llm_api_key,
             timeout_seconds=config.llm_timeout_seconds,
+            max_tokens=config.llm_max_tokens,
         ),
         model=config.llm_model,
     )
